@@ -1,0 +1,39 @@
+# Rate limit tiers and tenants. This file is hot-reloaded: save it and the change applies within
+# ratelimiter.reload-interval. An invalid edit is rejected (see the logs) and the previous config
+# keeps serving.
+#
+# Resolution: a tenant inherits algorithm / limit / windowSeconds from its tier and may override any of them.
+# algorithm: FIXED_WINDOW | TOKEN_BUCKET
+
+tiers:
+  FREE:
+    algorithm: FIXED_WINDOW
+    limit: 10
+    windowSeconds: 60
+  PRO:
+    algorithm: TOKEN_BUCKET
+    limit: 1000
+    windowSeconds: 60
+  ENTERPRISE:
+    # No default limit: every ENTERPRISE tenant must set its own contracted limit.
+    algorithm: TOKEN_BUCKET
+    windowSeconds: 60
+
+tenants:
+  - tenantId: acme
+    tier: FREE
+    apiKeys: [acme-key-1]
+
+  - tenantId: globex
+    tier: PRO
+    apiKeys: [globex-key-1, globex-key-2]
+
+  - tenantId: initech
+    tier: PRO
+    algorithm: FIXED_WINDOW   # per-tenant algorithm override
+    apiKeys: [initech-key-1]
+
+  - tenantId: umbrella
+    tier: ENTERPRISE
+    limit: 50000
+    apiKeys: [umbrella-key-1]

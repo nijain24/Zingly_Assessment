@@ -1,0 +1,17 @@
+tiers:
+  FREE:
+    algorithm: FIXED_WINDOW
+    limit: 3
+    windowSeconds: 60
+  PRO:
+    algorithm: TOKEN_BUCKET
+    limit: 5
+    windowSeconds: 60
+
+tenants:
+  - tenantId: free-tenant
+    tier: FREE
+    apiKeys: [free-key]
+  - tenantId: pro-tenant
+    tier: PRO
+    apiKeys: [pro-key]

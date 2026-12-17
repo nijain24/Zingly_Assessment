@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+ratelimiter:
+  # Tier/tenant definitions. A file: location is re-read on a timer, so edits apply without a restart.
+  # Override with --ratelimiter.config-location=file:/path/to/file.yaml (JSON works too).
+  config-location: file:config/rate-limits.yaml
+  reload-interval: PT5S
+
+spring:
+  mvc:
+    problemdetails:
+      enabled: true
